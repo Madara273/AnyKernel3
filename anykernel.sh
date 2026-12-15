@@ -50,9 +50,11 @@ PATCH_VBMETA_FLAG=auto;
 # boot install
 dump_boot; # use split_boot to skip ramdisk unpack, e.g. for devices with init_boot ramdisk
 
-# lemonadep loads its DTB from vendor_boot. Do not reattach a DTB
-# extracted from the previous boot kernel to the replacement Image.
-rm -f "$SPLITIMG/kernel_dtb";
+# The board DTB is supplied by vendor_boot. Older builds can be split at
+# an embedded test overlay, which would append part of the old kernel.
+if [ -s "$SPLITIMG/kernel_dtb" ]; then
+  abort "The installed kernel needs the legacy DTB migration ZIP. Install it first, then retry.";
+fi;
 
 # remove old root patch avoidance hack
 patch_cmdline "skip_override" "";
