@@ -5,7 +5,7 @@
 ### AnyKernel setup
 # global properties
 properties() { '
-kernel.string=SAKURA_NH
+kernel.string=Sakura-Beyond-7.3
 kernel.compiler=GCC EVA/Clang Random
 kernel.made=Madara273
 message.word=Message me at @Madara_273c --- t.me/Madara_273c
